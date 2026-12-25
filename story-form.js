@@ -44,7 +44,6 @@
       if (help && cell) { help.classList.add('story-help'); cell.insertBefore(help, cell.firstChild); }
     });
     var upload = q(7).querySelector('.form-input');
-    upload.insertBefore(el('p', 'story-help', 'If you give us permission to share it, this helps donors connect with your story. Please upload a photo of yourself that you have permission to share.'), upload.firstChild);
 
     var hero = el('div', 'story-hero');
     hero.appendChild(el('p', 'story-eyebrow', 'Chabad of Skagit County'));
