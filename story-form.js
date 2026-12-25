@@ -110,8 +110,9 @@
       'F :is(input.form-textbox,textarea.form-textarea){display:block;width:100%!important;max-width:100%!important;min-height:48px;margin:8px 0 0!important;padding:10px 12px!important;border-radius:9px!important;border:1px solid #d9ceba!important;background:#faf7ef!important;color:#282419!important;font:16px/1.4 system-ui,sans-serif!important;box-shadow:none!important;height:auto}',
       'F textarea.form-textarea{min-height:112px;resize:vertical}',
       /* ChabadOne Full Name field: first and last side by side, as on his donation form */
-      'F .form-input:has(>.form-sub-label-container~.form-sub-label-container){display:flex!important;flex-wrap:nowrap!important;gap:10px}',
-      'F .form-input>.form-sub-label-container~.form-sub-label-container,F .form-input>.form-sub-label-container:first-child:not(:only-child){flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important}',
+      'F .form-input:has(>.form-sub-label-container~.form-sub-label-container){display:flex!important;flex-wrap:wrap!important;gap:10px}',
+      'F .form-input:has(>.form-sub-label-container~.form-sub-label-container)>:not(.form-sub-label-container){flex:0 0 100%}',
+      'F .form-input>.form-sub-label-container~.form-sub-label-container,F .form-input>.form-sub-label-container:first-child:not(:only-child){flex:1 1 calc(50% - 5px)!important;max-width:calc(50% - 5px);min-width:0!important;width:auto!important;margin:0!important;padding:0!important}',
       'F .form-input>.form-sub-label-container>.form-sub-label{display:block;font:normal 13px/1.4 system-ui,sans-serif!important;color:#514b3e!important;margin:4px 0 0!important;text-align:left}',
 
       'F #id_6 textarea{min-height:86px}',
