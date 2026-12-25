@@ -6,7 +6,7 @@
     if (!form || form.dataset.story) return;
     var list = form.querySelector('ul.form-section');
     var q = function (n) { return form.querySelector('#id_' + n); };
-    if (!list || !q(1) || !q(10) || !q(2)) return;
+    if (!list || !q(1) || !q(11) || !q(10) || !q(2)) return;
     form.dataset.story = '1';
 
     var el = function (tag, cls, text) {
@@ -47,8 +47,8 @@
     form.insertBefore(hero, form.firstChild);
 
     /* phone: one card in form order. desktop: three cards */
-    var groups = [['Contact', [1, 3, 7]], ['Your story', [4, 6]], ['', [5, 8, 9, 10]]];
-    var order = [1, 3, 4, 5, 6, 7, 8, 9, 10];
+    var groups = [['Contact', [1, 11, 3, 7]], ['Your story', [4, 6]], ['', [5, 8, 9, 10]]];
+    var order = [1, 11, 3, 4, 5, 6, 7, 8, 9, 10];
     var cards = groups.map(function (g) {
       var card = el('div', 'story-card');
       if (g[0]) card.appendChild(el('div', 'story-card-title', g[0]));
