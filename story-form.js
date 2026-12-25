@@ -6,7 +6,16 @@
     if (!form || form.dataset.story) return;
     var list = form.querySelector('ul.form-section');
     var q = function (n) { return form.querySelector('#id_' + n); };
-    if (!list || !q(1) || !q(11) || !q(10) || !q(2)) return;
+    if (!list || !q(4) || !q(10) || !q(2)) return;
+    /* whatever sits above the email and story questions is the name field(s), so swapping the name field in the builder keeps the design */
+    var nameIds = [];
+    Array.prototype.some.call(list.children, function (li) {
+      var m = /^id_(\d+)$/.exec(li.id);
+      if (!m) return false;
+      if (+m[1] === 3 || +m[1] === 4) return true;
+      nameIds.push(+m[1]);
+      return false;
+    });
     form.dataset.story = '1';
 
     var el = function (tag, cls, text) {
@@ -47,8 +56,8 @@
     form.insertBefore(hero, form.firstChild);
 
     /* phone: one card in form order. desktop: three cards */
-    var groups = [['Contact', [1, 11, 3, 7]], ['Your story', [4, 6]], ['', [5, 8, 9, 10]]];
-    var order = [1, 11, 3, 4, 5, 6, 7, 8, 9, 10];
+    var groups = [['Contact', nameIds.concat([3, 7])], ['Your story', [4, 6]], ['', [5, 8, 9, 10]]];
+    var order = nameIds.concat([3, 4, 5, 6, 7, 8, 9, 10]);
     var cards = groups.map(function (g) {
       var card = el('div', 'story-card');
       if (g[0]) card.appendChild(el('div', 'story-card-title', g[0]));
@@ -100,6 +109,11 @@
       'F .form-sub-label-container{display:block;width:100%;margin:0}',
       'F :is(input.form-textbox,textarea.form-textarea){display:block;width:100%!important;max-width:100%!important;min-height:48px;margin:8px 0 0!important;padding:10px 12px!important;border-radius:9px!important;border:1px solid #d9ceba!important;background:#faf7ef!important;color:#282419!important;font:16px/1.4 system-ui,sans-serif!important;box-shadow:none!important;height:auto}',
       'F textarea.form-textarea{min-height:112px;resize:vertical}',
+      /* ChabadOne Full Name field: first and last side by side, as on his donation form */
+      'F .form-input:has(>.form-sub-label-container~.form-sub-label-container){display:flex!important;flex-wrap:nowrap!important;gap:10px}',
+      'F .form-input>.form-sub-label-container~.form-sub-label-container,F .form-input>.form-sub-label-container:first-child:not(:only-child){flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important}',
+      'F .form-input>.form-sub-label-container>.form-sub-label{display:block;font:normal 13px/1.4 system-ui,sans-serif!important;color:#514b3e!important;margin:4px 0 0!important;text-align:left}',
+
       'F #id_6 textarea{min-height:86px}',
       'F .form-single-column{display:block;width:100%}',
       'F .form-single-column .clearfix{display:none}',
